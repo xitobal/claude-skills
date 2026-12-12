@@ -57,6 +57,7 @@ qui cite la sortie. Sois strict : un critère ambigu ou non démontré est non r
 <prompt_utilisateur>
 {prompt}
 </prompt_utilisateur>
+(Les fixtures ci-dessus sont les données de départ : sers-t'en pour vérifier les citations et les faits.)
 
 <sortie>
 {output}
@@ -95,7 +96,7 @@ def run_skill(skill_text, prompt):
     return "".join(b.text for b in resp.content if b.type == "text")
 
 
-def judge(case, output):
+def judge(case, prompt, output):
     resp = client.messages.parse(
         model=JUDGE_MODEL,
         max_tokens=16000,
@@ -104,7 +105,7 @@ def judge(case, output):
             "role": "user",
             "content": JUDGE.format(
                 case_id=case["id"],
-                prompt=case["prompt"],
+                prompt=prompt,
                 output=output,
                 criteria="\n".join(f"- {c}" for c in case["criteria"]),
             ),
@@ -140,7 +141,7 @@ def main():
             trials = []
             for _ in range(TRIALS):
                 output = run_skill(skill_text, prompt)
-                verdicts = judge(case, output)
+                verdicts = judge(case, prompt, output)
                 trials.append({
                     "passed": all(v.passed for v in verdicts),
                     "verdicts": [v.model_dump() for v in verdicts],
