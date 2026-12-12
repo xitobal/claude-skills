@@ -1,0 +1,71 @@
+# Étape EVALUATE du CDLC : chaque modification de skill est testée avant d'être fusionnée.
+name: Evaluate
+
+on:
+  pull_request:
+    paths: ["skills/**", "evals/**", "scripts/**"]
+  schedule:
+    # Le 1er du mois à 5 h UTC (6 h ou 7 h à Paris), avant la revue mensuelle :
+    # tous les scénarios sont relancés, pour détecter une dérive après un changement de modèle.
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Modèle à évaluer (pour comparer avant d'en changer)"
+        default: "claude-opus-5-5"
+      skills:
+        description: "Skills à évaluer, séparés par des espaces (vide = tous)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Contrôles statiques des skills
+        run: python scripts/lint_skills.py
+
+  evals:
+    needs: lint
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      EVAL_MODEL: ${{ inputs.model || 'claude-opus-5-5' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Choisir les skills à évaluer
+        id: scope
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            changed=$(git diff --name-only origin/${{ github.base_ref }}...HEAD \
+              | grep -E '^(skills|evals)/' | cut -d/ -f2 | sort -u | tr '\n' ' ')
+            echo "skills=$changed" >> "$GITHUB_OUTPUT"
+            # Pas de scénario pour un skill modifié : on le signale (une correction sans test peut revenir).
+            for s in $changed; do
+              [ -f "evals/$s/cases.yaml" ] || echo "::warning::Le skill $s a changé mais n'a pas de evals/$s/cases.yaml"
+            done
+          else
+            echo "skills=${{ inputs.skills }}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Lancer les évaluations
+        if: env.ANTHROPIC_API_KEY != ''
+        run: python scripts/run_evals.py ${{ steps.scope.outputs.skills }}
+      - name: Clé absente
+        if: env.ANTHROPIC_API_KEY == ''
+        run: |
+          echo "::warning::Secret ANTHROPIC_API_KEY absent, évaluations non lancées."
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: eval-results.json
+          if-no-files-found: ignore

@@ -1,0 +1,8 @@
+skill: six-pack-of-care-audit
+cases:
+  - id: six-dimensions-dans-l-ordre
+    prompt: "Audite ce projet : un chatbot RH interne qui répond aux salariés sur leurs congés et leur mutuelle, déployé sans consultation du CSE."
+    criteria:
+      - "Passe en revue les six dimensions dans l'ordre : Attentiveness, Responsibility, Competence, Responsiveness, Solidarity, Symbiosis."
+      - "Relève l'absence de consultation du CSE comme un manque d'attention (Attentiveness) ou de responsabilité."
+      - "Formule au moins une recommandation concrète par dimension en défaut."

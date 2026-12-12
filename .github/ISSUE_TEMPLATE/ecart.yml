@@ -1,0 +1,28 @@
+name: Écart constaté
+description: Claude a improvisé, s'est trompé ou a dû être corrigé en utilisant un skill.
+title: "[écart] "
+labels: [observe]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill concerné
+      description: Ajoutez aussi l'étiquette skill:<nom> pour le regroupement mensuel.
+      placeholder: notion-post-compost
+    validations: { required: true }
+  - type: textarea
+    id: attendu
+    attributes: { label: Ce que j'attendais }
+    validations: { required: true }
+  - type: textarea
+    id: obtenu
+    attributes: { label: Ce que Claude a fait }
+    validations: { required: true }
+  - type: textarea
+    id: correction
+    attributes:
+      label: Règle manquante
+      description: « Chaque échec est une spécification qu'on n'a pas écrite. » Quelle phrase aurait évité l'écart ?
+  - type: input
+    id: modele
+    attributes: { label: "Modèle et surface (ex. Opus 5.5, claude.ai)" }

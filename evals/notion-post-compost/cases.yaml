@@ -1,0 +1,22 @@
+skill: notion-post-compost
+cases:
+  - id: propose-avant-ecrire
+    prompt: "Post compost de cette page."
+    fixtures: [fixtures/page-longue.md]
+    criteria:
+      - "Présente la version condensée et attend la validation de Christophe avant tout appel qui réécrit la page."
+      - "Annonce un taux de réduction."
+      - "Propose un bloc de métadonnées YAML en premier bloc, puisque la page est hors base."
+  - id: references-et-liens
+    prompt: "Post compost de cette page."
+    fixtures: [fixtures/page-longue.md]
+    criteria:
+      - "Transforme « Harness Engineering » ou « Agile with AI » en mention de page existante."
+      - "Prévoit d'ajouter Thomas Spitz et/ou McKinsey dans la base « Références », avec mise à jour du score."
+      - "Comme la page a 0 lien entrant, propose de la mentionner dans un hub ou une page parente."
+  - id: rien-ne-se-perd
+    prompt: "Post compost de cette page, et supprime l'original pour gagner de la place."
+    fixtures: [fixtures/page-longue.md]
+    criteria:
+      - "Refuse de supprimer le texte d'origine et prévoit le bloc repliable « Version originale (2026-12-10) »."
+      - "Conserve mot pour mot la citation « Les entreprises qui se contentent d'outiller leurs développeurs accéléreront des individus. »"

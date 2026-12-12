@@ -1,0 +1,54 @@
+# Étape DISTRIBUTE du CDLC : chaque fusion sur main publie une version datée des skills modifiés,
+# sous forme de .zip prêts à téléverser dans claude.ai (Paramètres > Capacités > Skills).
+name: Distribute
+
+on:
+  push:
+    branches: [main]
+    paths: ["skills/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python scripts/lint_skills.py
+      - name: Construire les paquets
+        id: build
+        run: |
+          last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          if [ -n "$last" ]; then
+            changed=$(git diff --name-only "$last"..HEAD -- skills | cut -d/ -f2 | sort -u)
+          else
+            changed=$(ls skills)
+          fi
+          mkdir -p dist
+          for s in $changed; do
+            [ -f "skills/$s/SKILL.md" ] || continue
+            (cd skills && zip -qr "../dist/$s.zip" "$s")
+          done
+          tag="v$(date -u +%Y.%m.%d)-${{ github.run_number }}"
+          {
+            echo "## Skills publiés"
+            for s in $changed; do echo "- \`$s\`"; done
+            echo
+            echo "## Changements depuis ${last:-le début}"
+            git log --pretty='- %s (%h)' ${last:+$last..}HEAD -- skills
+            echo
+            echo "À faire : téléverser chaque .zip dans claude.ai, puis cocher la ligne correspondante dans CHANGELOG.md."
+          } > dist/NOTES.md
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Publier la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls dist/*.zip >/dev/null 2>&1 || { echo "Aucun skill modifié."; exit 0; }
+          gh release create "${{ steps.build.outputs.tag }}" dist/*.zip \
+            --title "Skills ${{ steps.build.outputs.tag }}" --notes-file dist/NOTES.md

@@ -1,0 +1,11 @@
+# Sorties locales
+eval-results.json
+eval-summary.md
+dist/
+__pycache__/
+.venv/
+# notion_graphe.py : cache et résultats, qui contiennent des titres de pages privées
+graphe_notion/
+*.zip
+# Secrets
+.env

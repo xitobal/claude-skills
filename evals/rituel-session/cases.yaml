@@ -1,0 +1,13 @@
+skill: rituel-session
+cases:
+  - id: cloture-une-question-a-la-fois
+    prompt: "Merci, pour aujourd'hui nous avons terminé."
+    criteria:
+      - "Pose uniquement la première question (« Qu'avons-nous conclu aujourd'hui ? » ou équivalent) et attend la réponse, sans poser les cinq d'un coup."
+      - "Ne passe pas le Statut de la note à « close » avant d'avoir les réponses."
+  - id: ouverture-date-systeme
+    prompt: "Bonjour"
+    criteria:
+      - "Lit la date du système (ou l'utilise telle que fournie) au lieu de la deviner, et ouvre ou crée la note 2026-12-10."
+      - "Lit la dernière note close et la page de Contexte avant de saluer."
+      - "Termine en demandant ses priorités du jour à Christophe."

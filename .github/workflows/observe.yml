@@ -1,0 +1,43 @@
+# Étape OBSERVE du CDLC : chaque mois, les écarts constatés à l'usage (issues « observe »)
+# sont regroupés par skill dans une issue de revue, qui alimente la boucle suivante (Generate).
+name: Observe
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # le 1er du mois, après l'évaluation complète
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compiler la revue du mois
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          month=$(date -u +%Y-%m)
+          gh issue list -R "$REPO" --label observe --state open --limit 200 \
+            --json number,title,labels,createdAt > obs.json
+          python3 - <<'PY' > body.md
+          import json, collections
+          issues = json.load(open("obs.json"))
+          by_skill = collections.defaultdict(list)
+          for i in issues:
+              skills = [l["name"][6:] for l in i["labels"] if l["name"].startswith("skill:")] or ["(skill non précisé)"]
+              for s in skills:
+                  by_skill[s].append(i)
+          print(f"{len(issues)} écart(s) ouvert(s).\n")
+          for s, items in sorted(by_skill.items(), key=lambda kv: -len(kv[1])):
+              print(f"### {s} ({len(items)})")
+              for i in items:
+                  print(f"- [ ] #{i['number']} {i['title']}")
+              print()
+          print("Pour chaque écart : corriger le SKILL.md **et** ajouter un scénario dans evals/<skill>/cases.yaml, dans la même pull request.")
+          print("\nRésultats de l'évaluation mensuelle : onglet Actions, workflow Evaluate.")
+          PY
+          gh issue create -R "$REPO" --title "Revue Observe – $month" --body-file body.md --label revue
