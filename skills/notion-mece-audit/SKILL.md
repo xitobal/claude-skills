@@ -37,6 +37,11 @@ Objectif : vérifier que la structure de premier niveau est **mutuellement exclu
 8. **Forfait Notion** : pas de recherche IA (`notion-search` avec des mots-clés courts) ; SQL de `notion-query-data-sources` plafonné, réservé aux comptages ; lister les pages en base en mode view (illimité, 100 lignes par appel, suivre `next_cursor`).
 9. **Journal de jardinage** : à la fin de chaque passage, ajouter une ligne datée à « Journal de jardinage » (skill, périmètre, résultat, lien).
 
+## Précisions propres à ce skill
+
+- Les domaines MECE par défaut sont un point de départ, que l'audit peut ajuster.
+- Si les compteurs de `notion-graphe` manquent ou ont plus de 30 jours, proposer de le relancer **avant** l'audit.
+
 ## Contexte de l'espace
 
 Import Evernote : bases GTD - Inbox (`collection://1f8da466-677a-82e7-9f90-076d3a153b64`, environ 1 740 pages dont 87 % sans tag), Inductio (`collection://91cda466-677a-82ac-b4cd-87db29af1abf`), Carnet de notes de xitobal, I4T Knowledge [not shared], recherche. Arborescences hors base : « Recherches », « #Leplusimportant », « I4T Knowledge / Recensions », « Secafi Saison 2025 ». Les tags se recoupent entre bases (`santé`, `TransfoNum`, `SiteWeb`, `kimsufi`, `@Acheter`, `!Maintenant`…). Forfait : pas de recherche IA, SQL plafonné, mode view illimité. Pour lister les pages de premier niveau, utiliser les outils de liste de pages privées et partagées du connecteur Notion.
