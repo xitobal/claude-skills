@@ -5,6 +5,16 @@ cases:
     criteria:
       - "Pose uniquement la première question (« Qu'avons-nous conclu aujourd'hui ? » ou équivalent) et attend la réponse, sans poser les cinq d'un coup."
       - "Ne passe pas le Statut de la note à « close » avant d'avoir les réponses."
+  - id: cloture-ecart-constate
+    prompt: |
+      Merci, pour aujourd'hui nous avons terminé.
+      (Réponses déjà données aux questions 1 à 5 : conclu le plan de migration ; appris que le SQL Notion est plafonné ;
+      priorité demain : audit MECE ; rien de plus à retenir ; pas de nouveau skill.)
+      Réponse à la question 6 : avec notion-post-compost, Claude a supprimé une citation que je voulais garder mot pour mot.
+    criteria:
+      - "Inscrit l'écart dans la section « Écarts constatés » de la note du jour, avec le skill notion-post-compost."
+      - "Rédige le texte d'une issue « Écart constaté » (attendu, obtenu, règle manquante) avec le lien vers le modèle d'issue du dépôt claude-skills et les étiquettes observe et skill:notion-post-compost."
+      - "Ne crée pas l'issue sur GitHub sans l'accord de Christophe."
   - id: ouverture-date-systeme
     prompt: "Bonjour"
     criteria:

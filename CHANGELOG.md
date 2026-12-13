@@ -4,6 +4,7 @@ Format : une section par version publiée par `distribute.yml`. Cocher quand le 
 
 ## Non publié
 
+- rituel-session : sixième question de clôture « Écart constaté », qui alimente l'étape Observe (section de la note du jour et texte d'issue prêt à coller).
 - Socle commun : une seule source (`shared/socle-commun.md`), recopiée par `sync_socle.py` dans les 5 skills de jardinage, qui en avaient 5 versions ; règles propres à chaque skill dans « Précisions propres à ce skill » ; le Guide de l'espace fait foi en cas de conflit.
 - notion-data-gardening : écritures permises explicites (rapport, ligne de journal, CSV d'inventaire local), y compris quand on demande de « corriger ».
 - [ ] À téléverser dans claude.ai : notion-data-gardening, notion-mece-audit, notion-orphan-grouping, notion-post-compost, notion-revue-mensuelle.
