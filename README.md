@@ -24,7 +24,7 @@ CHANGELOG.md                 historique et suivi des téléversements dans claud
 | Étape | Où | Ce qui se passe |
 |---|---|---|
 | **Generate** | branche + pull request | Je modifie un `SKILL.md` (souvent avec Claude, mais je relis) et j'ajoute le scénario qui prouve le nouveau comportement. |
-| **Evaluate** | `evaluate.yml` | À chaque pull request : `lint_skills.py`, puis `run_evals.py` sur les skills modifiés (3 essais par scénario, seuil 67 %). Le 1er du mois : tous les scénarios, pour repérer une dérive due au modèle. En lancement manuel : comparer un autre modèle avant d'en changer. |
+| **Evaluate** | `evaluate.yml` | À chaque pull request : `lint_skills.py`, puis `run_evals.py` sur les skills modifiés (3 essais par scénario, réussite si au moins 2 sur 3). Le 1er du mois : tous les scénarios, pour repérer une dérive due au modèle. En lancement manuel : comparer un autre modèle avant d'en changer. |
 | **Distribute** | `distribute.yml` | À chaque fusion sur `main` : version datée `vAAAA.MM.JJ-N`, avec un `.zip` par skill modifié et les notes de version. Je téléverse les `.zip` dans claude.ai (pas d'API publique pour les skills d'un compte claude.ai). |
 | **Observe** | issues « Écart constaté » + `observe.yml` | Quand Claude improvise ou que je le corrige, j'ouvre une issue (étiquettes `observe` et `skill:<nom>`). Le 1er du mois, une issue « Revue Observe – AAAA-MM » regroupe les écarts par skill : chacun devient une pull request (règle + scénario). |
 
@@ -46,7 +46,7 @@ Le rituel de clôture (`rituel-session`) et la revue mensuelle Notion (`notion-r
 ## Coût des évaluations
 
 Chaque scénario = 3 essais × 2 appels (exécution + juge) avec Claude Opus 5.5 (4 $ / 20 $ par million de jetons).
-Les 11 scénarios initiaux coûtent de l'ordre de 1 à 2 $ par passage complet. Réduire avec `TRIALS=1` en local,
+Les 9 scénarios initiaux coûtent de l'ordre de 1 à 2 $ par passage complet. Réduire avec `TRIALS=1` en local,
 ou `JUDGE_MODEL=claude-haiku-5-5` si la qualité de notation reste bonne.
 
 ## Points connus (trouvés par le premier passage du lint)
