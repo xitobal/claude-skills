@@ -17,7 +17,7 @@ Objectif : donner une mémoire continue aux sessions. L'ouverture reconstitue le
 ## Ouverture (« Bonjour »)
 
 1. Lire la date du jour.
-2. Créer ou ouvrir la note du jour, avec les sections : Objectifs, Décisions, Tâches ouvertes, Reporté à demain, Appris, À retenir pour la prochaine session, Candidats skills.
+2. Créer ou ouvrir la note du jour, avec les sections : Objectifs, Décisions, Tâches ouvertes, Reporté à demain, Appris, À retenir pour la prochaine session, Candidats skills, Écarts constatés.
 3. Lire la dernière note close : tâches ouvertes, décisions, priorité annoncée pour aujourd'hui, contexte à retenir.
 4. Lire la page de Contexte pour les objectifs de long terme (seulement les passages utiles).
 5. Repérer les rappels du jour : pages de GTD - Inbox (`collection://1f8da466-677a-82e7-9f90-076d3a153b64`) dont `Reminder` tombe aujourd'hui ou est dépassé sans suite (mode view, pas de SQL).
@@ -26,13 +26,14 @@ Objectif : donner une mémoire continue aux sessions. L'ouverture reconstitue le
 
 ## Clôture (« Merci, pour aujourd'hui nous avons terminé »)
 
-Poser les cinq questions **une à la fois**, en attendant chaque réponse :
+Poser les six questions **une à la fois**, en attendant chaque réponse :
 
 1. Qu'avons-nous conclu aujourd'hui ?
 2. Qu'avons-nous appris qui mérite d'être retenu ?
 3. Quelle est la priorité pour demain ?
 4. Y a-t-il un contexte que je dois retenir pour la prochaine session ?
 5. Quelque chose d'aujourd'hui devrait-il devenir une méthode réutilisable (un skill) ?
+6. Écart constaté : où Claude a-t-il improvisé, s'est-il trompé ou a-t-il dû être corrigé aujourd'hui, et avec quel skill ?
 
 Puis :
 
@@ -40,12 +41,13 @@ Puis :
 - relier la note aux pages concernées (mentions vers projets, pages de référence) pour qu'elle ne soit pas orpheline ;
 - si un apprentissage est durable, proposer de l'ajouter à la page de Bibliothèque ou de Contexte concernée ;
 - si la réponse 5 décrit un savoir-faire récurrent, proposer de le transformer en skill (avec l'outil de proposition de skills) ;
+- pour chaque écart de la réponse 6 : l'inscrire dans « Écarts constatés » (skill, attendu, obtenu, règle manquante en une phrase), puis rédiger le texte d'une issue « Écart constaté » prête à coller, avec le lien https://github.com/xitobal/claude-skills/issues/new?template=ecart.yml et les étiquettes `observe` et `skill:<nom>`. Ne pas créer l'issue soi-même sans accord. Si aucun écart, inscrire « aucun » ;
 - passer `Statut` à « close » ;
 - terminer par un récapitulatif de trois lignes et la priorité de demain.
 
 ## Règles
 
-- Rester bref : l'ouverture tient en un écran, la clôture en cinq questions.
+- Rester bref : l'ouverture tient en un écran, la clôture en six questions.
 - Ne jamais inscrire de mot de passe ni d'identifiant dans une note du jour.
 - Si Christophe saute l'ouverture, créer la note au premier besoin ; s'il oublie la clôture, proposer à la session suivante de compléter la note de la veille.
 - Les notes du jour sont des souvenirs, pas des références : ne pas y recopier de longs contenus, relier plutôt.
