@@ -6,7 +6,7 @@ Vérifie, pour chaque skills/<nom>/SKILL.md :
   - une description de 1024 caractères au plus ;
   - aucun secret apparent (jetons Notion, GitHub, Anthropic) ;
   - les skills cités entre accents graves existent dans le dépôt ;
-  - les blocs « Socle commun » recopiés dans plusieurs skills sont identiques.
+  - chaque « Socle commun » est identique à shared/socle-commun.md.
 
 Usage : python scripts/lint_skills.py [--strict]
   --strict : les avertissements font aussi échouer le contrôle.
@@ -79,14 +79,12 @@ def main():
         s = socle(text)
         if s:
             socles[name] = s
-    if len(set(socles.values())) > 1:
-        groups = {}
-        for n, s in socles.items():
-            groups.setdefault(s, []).append(n)
-        detail = " | ".join(", ".join(g) for g in groups.values())
-        warnings.append(
-            f"« Socle commun » recopié dans {len(socles)} skills en {len(groups)} versions différentes : {detail}"
-        )
+    # Le socle a une seule source : shared/socle-commun.md (voir sync_socle.py).
+    import subprocess
+    sync = subprocess.run([sys.executable, str(ROOT / "scripts" / "sync_socle.py"), "--check"],
+                          capture_output=True, text=True)
+    errors += [l.removeprefix("ERREUR  ") for l in sync.stdout.splitlines() if l.startswith("ERREUR")]
+
     for e in errors:
         print(f"ERREUR  {e}")
     for w in warnings:

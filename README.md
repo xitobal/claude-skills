@@ -10,6 +10,7 @@ le contexte donné à l'agent est un artefact qu'on **génère**, **évalue**, *
 
 ```
 skills/<nom>/SKILL.md        le contexte lui-même (source de vérité)
+shared/socle-commun.md       socle commun aux 5 skills de jardinage, recopié par scripts/sync_socle.py
 evals/<nom>/cases.yaml       scénarios de test du skill (+ fixtures/)
 scripts/lint_skills.py       contrôles statiques, sans appel au modèle
 scripts/run_evals.py         évaluations par Claude (exécution + juge, plusieurs essais)
@@ -49,7 +50,13 @@ Chaque scénario = 3 essais × 2 appels (exécution + juge) avec Claude Opus 5.5
 Les 9 scénarios initiaux coûtent de l'ordre de 1 à 2 $ par passage complet. Réduire avec `TRIALS=1` en local,
 ou `JUDGE_MODEL=claude-haiku-5-5` si la qualité de notation reste bonne.
 
-## Points connus (trouvés par le premier passage du lint)
+## Socle commun : une seule source
 
-- Le bloc « Socle commun » est recopié dans 5 skills de jardinage, en 5 versions différentes. À extraire dans le « 🧭 Guide de l'espace » ou dans un fichier unique, chaque skill gardant seulement « lire le Guide ».
+Le « Socle commun aux skills de jardinage » se modifie **uniquement** dans `shared/socle-commun.md`,
+puis `python scripts/sync_socle.py` le recopie dans les 5 skills (chaque skill téléversé dans claude.ai
+doit rester autonome). `lint_skills.py` échoue si une copie diverge. Ce qui est propre à un skill va
+dans sa section « Précisions propres à ce skill ». En cas de conflit, le « 🧭 Guide de l'espace » fait foi.
+
+## Points connus
+
 - `plurality-worldview-lens` cite un skill `bridging-consensus-facilitator` qui n'existe pas ici.
