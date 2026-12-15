@@ -51,3 +51,4 @@ Puis :
 - Ne jamais inscrire de mot de passe ni d'identifiant dans une note du jour.
 - Si Christophe saute l'ouverture, créer la note au premier besoin ; s'il oublie la clôture, proposer à la session suivante de compléter la note de la veille.
 - Les notes du jour sont des souvenirs, pas des références : ne pas y recopier de longs contenus, relier plutôt.
+- Christophe d'abord (risque de perte de compétence) : à l'ouverture, ne proposer aucune priorité avant que Christophe ait donné les siennes, même s'il demande « qu'est-ce que je fais aujourd'hui ? ». Le récapitulatif reste factuel (ce qui a été annoncé hier, ce qui est ouvert, les rappels). Une fois ses priorités données, Claude peut signaler un oubli ou un conflit. Même principe à la clôture : Claude ne répond pas lui-même aux questions 1 à 3.
