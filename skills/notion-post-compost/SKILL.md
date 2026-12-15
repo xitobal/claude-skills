@@ -66,12 +66,13 @@ Les mentions placées dans `Pages citantes` sont de vrais liens : `notion-graphe
 4. **Relier les références** (personnes, œuvres, concepts, organisations, outils, liens) : page existante trouvée avec `notion-search` → mention ; sinon, ligne créée ou complétée dans « Références ».
 5. **Mettre à jour les scores** : +1 `Occurrences` par citation ; si la page n'est pas déjà dans `Pages citantes`, l'ajouter et +1 `Nb pages citantes` ; `Dernière citation` = aujourd'hui ; recalculer `Score` et `À promouvoir`. Ne jamais compter deux fois la même page.
 6. **Garantir le lien entrant** : si `Liens entrants` vaut 0, proposer de mentionner la page dans le hub de sa famille ou la page parente de son domaine.
-7. **Proposer la nouvelle version** avant d'écrire : texte condensé, taux de réduction, métadonnées proposées, références reliées et ajoutées.
+7. **Proposer la nouvelle version** avant d'écrire : texte condensé, taux de réduction, métadonnées proposées, références reliées et ajoutées, et la ligne prévue pour le Journal de jardinage : page réécrite, action (condensation), et annulation (« restaurer depuis le bloc Version originale (AAAA-MM-JJ) »).
 8. **Après validation**, réécrire la page :
    - métadonnées : propriétés si la page est en base, sinon bloc de métadonnées en premier bloc ;
    - le texte condensé ;
    - une section « Références » : mentions des pages liées, puis autres références triées par score ;
-   - un bloc repliable « Version originale (AAAA-MM-JJ) » avec le texte d'origine intégral.
+   - un bloc repliable « Version originale (AAAA-MM-JJ) » avec le texte d'origine intégral ;
+   - puis la ligne du Journal de jardinage annoncée à l'étape 7.
 9. **Signaler les promotions** : références au score ≥ 10, candidates à leur propre page (créée seulement sur accord).
 
 ## Règles

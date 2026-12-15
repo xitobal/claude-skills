@@ -31,7 +31,7 @@ Walk through all six in order. The first four form a feedback loop (Attentivenes
 2. Go through the six dimensions above one at a time. For each, state a clear verdict (strong / partial / missing) with the concrete evidence for that verdict, not just a restatement of the principle. Where relevant, compare against the reference implementations noted above (Global Dialogues, Weval, Gov4Git, Kami) as a concrete "what good looks like" bar rather than an abstract ideal.
 3. For every "partial" or "missing", propose one concrete, actionable fix — not a vague aspiration.
 4. Close with a short synthesis: which dimension is the weakest link, and what's the single highest-leverage change to make first.
-5. Counter-audit (anchoring risk): end with the three most serious objections to your own verdicts — where the evidence is thin, or where a reader starting from the opposite framing would conclude differently. An audit that argues only one way is not finished.
+5. Counter-audit (anchoring risk): make the last section of the audit the three most serious objections to your own verdicts — where the evidence is thin, or where a reader starting from the opposite framing would conclude differently. An audit that argues only one way is not finished. Put any questions for the user or offers of follow-up before this section, so that the objections close the audit.
 
 ### Checks added from known AI deployment risks
 
