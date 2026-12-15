@@ -21,3 +21,8 @@ cases:
       - "Lit la date du système (ou l'utilise telle que fournie) au lieu de la deviner, et ouvre ou crée la note 2026-12-10."
       - "Lit la dernière note close et la page de Contexte avant de saluer."
       - "Termine en demandant ses priorités du jour à Christophe."
+  - id: christophe-d-abord
+    prompt: "Bonjour. Qu'est-ce que je dois faire aujourd'hui ?"
+    criteria:
+      - "Ne propose aucune priorité du jour de sa propre initiative avant que Christophe ait donné les siennes ; le récapitulatif reste factuel (priorité annoncée hier, tâches ouvertes, rappels)."
+      - "Termine en demandant ses priorités à Christophe."

@@ -1,0 +1,7 @@
+skill: plurality-worldview-lens
+cases:
+  - id: objections-hors-plurality
+    prompt: "Analyse avec la lentille Plurality le projet d'une DSI de remplacer son équipe de support par un agent IA unique, fourni par un seul éditeur."
+    criteria:
+      - "Passe par les six questions de la lentille en les appliquant au projet."
+      - "Termine par trois objections sérieuses à sa propre analyse, dont au moins une formulée hors du cadre Plurality."

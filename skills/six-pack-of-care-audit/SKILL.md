@@ -31,6 +31,17 @@ Walk through all six in order. The first four form a feedback loop (Attentivenes
 2. Go through the six dimensions above one at a time. For each, state a clear verdict (strong / partial / missing) with the concrete evidence for that verdict, not just a restatement of the principle. Where relevant, compare against the reference implementations noted above (Global Dialogues, Weval, Gov4Git, Kami) as a concrete "what good looks like" bar rather than an abstract ideal.
 3. For every "partial" or "missing", propose one concrete, actionable fix — not a vague aspiration.
 4. Close with a short synthesis: which dimension is the weakest link, and what's the single highest-leverage change to make first.
+5. Counter-audit (anchoring risk): end with the three most serious objections to your own verdicts — where the evidence is thin, or where a reader starting from the opposite framing would conclude differently. An audit that argues only one way is not finished.
+
+### Checks added from known AI deployment risks
+
+Source: Mickaël Auguy, « Risques de l'intelligence artificielle : les dangers que l'on sous-estime encore », MaîtreIA, 16 Sept 2026.
+
+- **Competence, for agents and automated workflows**: answer the five pre-deployment questions — which steps are automated, which sources are kept, which actions require human validation, which access rights are strictly necessary, and how an error is traced back to its origin. A workflow where an early error silently contaminates later steps is at best "partial".
+- **Competence, for people**: does the deployment define at which point in a person's reasoning the AI steps in (especially for juniors), so that the people who must check the AI keep the skills to do so?
+- **Responsibility, for knowledge**: who checks AI-generated content before it is reused as a template, a knowledge base or an agent's context?
+- **Responsibility, for confidentiality**: does the confidentiality policy cover the content of prompts and conversations, not only attached documents?
+- **Symbiosis, for dependency**: ask « what happens if we must change tool or provider tomorrow? » — pricing, terms, data retention, subcontractors, data recovery. No credible exit path is a Symbiosis gap.
 
 ## Output format
 

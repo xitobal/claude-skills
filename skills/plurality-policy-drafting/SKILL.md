@@ -31,6 +31,7 @@ This skill operationalizes the "From Pilots to Policy" section of Audrey Tang's 
 2. Go through the four mechanisms one at a time. For each, state whether the proposal addresses it (yes/partially/no), quote or point to the relevant clause if it exists, and note the gap if it doesn't.
 3. For gaps, draft concrete language or a specific recommendation grounded in the reference models mentioned above (Utah Digital Choice Act for portability, the Belfer Center paper for bridging-based ranking, ROOST.tools and Kami for federated moderation/local control) rather than a generic suggestion.
 4. Flag any place where the proposal conflates expression and amplification, since that's the most common and highest-stakes mistake this framework is designed to catch.
+5. Close with the three most serious objections to your recommendations (anchoring risk: a draft built to support a position only shows the arguments for it).
 
 ## Output format
 

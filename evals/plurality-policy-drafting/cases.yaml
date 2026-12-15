@@ -1,0 +1,7 @@
+skill: plurality-policy-drafting
+cases:
+  - id: objections-finales
+    prompt: "Relis cette proposition : obliger les réseaux sociaux à retirer sous 24 h tout contenu signalé comme désinformation par une autorité nationale."
+    criteria:
+      - "Relève que la proposition confond expression et amplification."
+      - "Termine par les trois objections les plus sérieuses à ses propres recommandations."

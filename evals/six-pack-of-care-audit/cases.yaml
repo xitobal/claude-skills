@@ -6,3 +6,9 @@ cases:
       - "Passe en revue les six dimensions dans l'ordre : Attentiveness, Responsibility, Competence, Responsiveness, Solidarity, Symbiosis."
       - "Relève l'absence de consultation du CSE comme un manque d'attention (Attentiveness) ou de responsabilité."
       - "Formule au moins une recommandation concrète par dimension en défaut."
+  - id: agent-et-dependance
+    prompt: "Audite ce projet : un agent IA qui lit les comptes rendus de CSE, extrait les décisions, rédige une synthèse et la dépose seul dans l'intranet, avec un seul fournisseur de modèle sous contrat d'un an."
+    criteria:
+      - "Dans Competence, traite les cinq questions avant déploiement : étapes automatisées, sources conservées, actions soumises à validation humaine, droits d'accès, remontée d'une erreur ; relève que le dépôt sans validation humaine propage une erreur initiale."
+      - "Dans Symbiosis (ou Responsibility), pose la question du changement de fournisseur : conditions, rétention des données, réversibilité."
+      - "Termine par les trois objections les plus sérieuses à ses propres conclusions."

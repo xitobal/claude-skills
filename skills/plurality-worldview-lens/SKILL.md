@@ -49,6 +49,7 @@ The book's own mobilization model is a pyramid, not a mass campaign from day one
 3. If the request is about building or reframing something (not just critiquing an existing thing), use the answers from step 2 to propose a plural alternative design: what would move it from Libertarian/Technocratic toward Plural, from singularity-claim toward good-enough-plus-correction, from extraction toward cultivation, etc.
 4. If the request involves getting something adopted or spreading an idea, draft a concrete three-horizon plan using the structure above, sized realistically (small deeply-committed core first, not a mass campaign).
 5. Where useful, point to the more specific applied skills: `six-pack-of-care-audit` for auditing an AI system's care/accountability design, `bridging-consensus-facilitator` for designing an actual deliberation process, `plurality-policy-drafting` for platform/AI regulation, `kami-local-steward-setup` for a concrete bounded local AI agent — this skill is the worldview underneath all four, not a replacement for them.
+6. Close with the three most serious objections to your own analysis, including at least one from outside the Plurality worldview (anchoring risk: a lens applied by request tends to confirm itself).
 
 ## Output format
 
